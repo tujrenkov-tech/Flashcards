@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ deck.title }}</h1>
+<p><strong>Карточек: {{ deck.cards.count }}</strong></p>
+
+<a href="{% url 'study' deck.id %}"><button style="background:#28a745;">Учить набор →</button></a>
+<br><br>
+
+<h2>Добавить новую карточку</h2>
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="question" placeholder="Вопрос" rows="3" required></textarea>
+        <textarea name="answer" placeholder="Ответ" rows="3" required></textarea>
+        <button type="submit">Добавить карточку</button>
+    </form>
+</div>
+
+<h2>Все карточки в наборе</h2>
+{% for card in deck.cards.all %}
+<div class="card" style="text-align:left; background:#f8f9fa;">
+    <p><strong>Вопрос:</strong> {{ card.question }}</p>
+    <p><strong>Ответ:</strong> <em>{{ card.answer }}</em></p>
+</div>
+{% empty %}
+<p style="color:#666;">Пока нет ни одной карточки. Добавьте первую выше ↑</p>
+{% endfor %}
+
+<br>
+<a href="{% url 'home' %}">← Все наборы</a>
+{% endblock %}

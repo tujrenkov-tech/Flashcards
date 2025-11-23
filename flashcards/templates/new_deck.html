@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Создать новый набор карточек</h1>
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <input type="text" name="title" placeholder="Название набора (например: Английские слова)" required>
+        </p>
+        <button type="submit">Создать набор</button>
+        <a href="{% url 'home' %}">← Назад</a>
+    </form>
+</div>
+{% endblock %}

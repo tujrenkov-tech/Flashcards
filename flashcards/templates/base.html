@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Flashcards</title>
+    <style>
+        body {font-family: Arial; margin:40px; background:#f5f5f5;}
+        .card {width:600px; margin:30px auto; padding:40px; background:white; 
+               border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); text-align:center;}
+        input, textarea {width:100%; padding:10px; margin:10px 0;}
+        button {padding:10px 20px; background:#0066cc; color:white; border:none; border-radius:5px;}
+        a {color:#0066cc; margin:0 10px;}
+    </style>
+</head>
+<body>
+    <div style="background:#0066cc; color:white; padding:15px; text-align:center;">
+        {% if user.is_authenticated %}
+            Привет, {{ user.username }} | 
+            <a href="{% url 'home' %}" style="color:white;">Мои наборы</a> |
+            <a href="{% url 'logout' %}" style="color:white;">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}" style="color:white;">Войти</a>
+        {% endif %}
+    </div>
+    {% block content %}{% endblock %}
+</body>
+</html>

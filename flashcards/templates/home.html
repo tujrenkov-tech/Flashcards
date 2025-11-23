@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Мои наборы карточек</h1>
+<a href="{% url 'new_deck' %}"><button>➕ Новый набор</button></a><br><br>
+{% for deck in decks %}
+<div class="card">
+    <h2>{{ deck.title }}</h2>
+    <p>{{ deck.cards.count }} карточек</p>
+    <a href="{% url 'deck_detail' deck.id %}">Открыть</a> • 
+    <a href="{% url 'study' deck.id %}">Учить →</a>
+</div>
+{% empty %}
+<p>Пока нет ни одного набора. <a href="{% url 'new_deck' %}">Создать первый!</a></p>
+{% endfor %}
+{% endblock %}
